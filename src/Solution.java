@@ -146,13 +146,26 @@ public class Solution {
         }
         return false;
     }
+    public static int[] constructTransformedArray(int[] nums) {
+        int[] ans=new int[nums.length];
+        for(int i=0;i<nums.length;i++){
+            int num=nums[i];
+            int index=i+num;
+            if(index<0){
+                index=nums.length+index;
+            }
+            ans[i]=nums[index];
+        }
+        return ans;
+    }
     public static void main(String[] args) {
 //        int[] lps=lps("AAAABAAAAAB");
 //        System.out.println("lps"+Arrays.toString(lps));
 //        ArrayList<Integer> list=matching("BABABABABCABABCABAB","ABABCABAB",lps);
 //        System.out.println(list);
 //        System.out.println(minimumCost(new int[]{1,2,3}));
-        System.out.println(canPlaceFlowers(new int[]{1,0,0,0,0,1},1));
+        int[] ans=constructTransformedArray(new int[]{3,-2,1,1});
+        System.out.println(Arrays.toString(ans));
 
     }
 }
